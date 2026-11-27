@@ -217,6 +217,26 @@
         font-weight: 800;
     }
 
+    .home-product-stock {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+        color: #666;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+        .home-product-stock strong {
+            color: #333;
+            font-weight: 700;
+        }
+
+        .home-product-stock .home-stock-out {
+            color: #e53935;
+            font-weight: 700;
+        }
+
     .home-old-price {
         margin-left: 5px;
         color: #999;
@@ -537,11 +557,23 @@
                                 @displayPrice.ToString("N0") VNĐ
                             </div>
 
+                            <div class="home-product-stock">
+                                <i class="fa-solid fa-boxes-stacked"></i>
+                                @if (item.StockQuantity > 0)
+                                {
+                                    <span>Số lượng tồn: <strong>@item.StockQuantity</strong></span>
+                                }
+                                else
+                                {
+                                    <span class="home-stock-out">Hết hàng</span>
+                                }
+                            </div>
+
                             <a class="home-detail-button"
                                href="@Url.Action("Details", "Home", new { id = item.ProductID })">
                                 Xem chi tiết
                             </a>
-                            @using (Html.BeginForm("Add","Cart",new { area = "" },FormMethod.Post,new { @class = "home-cart-form" }))
+                            @using (Html.BeginForm("Add", "Cart", new { area = "" }, FormMethod.Post, new { @class = "home-cart-form" }))
                             {
                                 @Html.AntiForgeryToken()
 
@@ -666,6 +698,18 @@
                                     }
                                 </div>
 
+                                <div class="home-product-stock">
+                                    <i class="fa-solid fa-boxes-stacked"></i>
+                                    @if (item.StockQuantity > 0)
+                                    {
+                                        <span>Số lượng tồn: <strong>@item.StockQuantity</strong></span>
+                                    }
+                                    else
+                                    {
+                                        <span class="home-stock-out">Hết hàng</span>
+                                    }
+                                </div>
+
                                 <a class="home-detail-button"
                                    href="@Url.Action("Details", "Home", new { id = item.ProductID })">
                                     Xem chi tiết
@@ -709,6 +753,18 @@
 
                                     <div class="home-product-price">
                                         @displayPrice.ToString("N0") VNĐ
+                                    </div>
+
+                                    <div class="home-product-stock">
+                                        <i class="fa-solid fa-boxes-stacked"></i>
+                                        @if (item.StockQuantity > 0)
+                                        {
+                                            <span>Số lượng tồn: <strong>@item.StockQuantity</strong></span>
+                                        }
+                                        else
+                                        {
+                                            <span class="home-stock-out">Hết hàng</span>
+                                        }
                                     </div>
 
                                     <a class="home-detail-button"
@@ -845,6 +901,18 @@
                                     }
                                 </div>
 
+                                <div class="home-product-stock">
+                                    <i class="fa-solid fa-boxes-stacked"></i>
+                                    @if (item.StockQuantity > 0)
+                                    {
+                                        <span>Số lượng tồn: <strong>@item.StockQuantity</strong></span>
+                                    }
+                                    else
+                                    {
+                                        <span class="home-stock-out">Hết hàng</span>
+                                    }
+                                </div>
+
                                 <a class="home-detail-button"
                                    href="@Url.Action("Details", "Home", new { id = item.ProductID })">
                                     Xem chi tiết
@@ -888,6 +956,18 @@
 
                                     <div class="home-product-price">
                                         @displayPrice.ToString("N0") VNĐ
+                                    </div>
+
+                                    <div class="home-product-stock">
+                                        <i class="fa-solid fa-boxes-stacked"></i>
+                                        @if (item.StockQuantity > 0)
+                                        {
+                                            <span>Số lượng tồn: <strong>@item.StockQuantity</strong></span>
+                                        }
+                                        else
+                                        {
+                                            <span class="home-stock-out">Hết hàng</span>
+                                        }
                                     </div>
 
                                     <a class="home-detail-button"

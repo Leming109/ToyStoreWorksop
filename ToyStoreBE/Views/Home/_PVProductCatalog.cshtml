@@ -40,6 +40,25 @@
         font-weight: 700;
     }
 
+    .catalog-product-stock {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+        color: #666;
+        font-size: 12px;
+    }
+
+        .catalog-product-stock strong {
+            color: #333;
+            font-weight: 700;
+        }
+
+        .catalog-product-stock .catalog-stock-out {
+            color: #e53935;
+            font-weight: 700;
+        }
+
     .catalog-product-detail {
         display: block;
         margin-top: 12px;
@@ -67,6 +86,7 @@
             grid-template-columns: repeat(2, 1fr);
         }
     }
+
     .catalog-add-cart {
         width: 100%;
         margin-top: 8px;
@@ -118,13 +138,25 @@
                         @displayPrice.ToString("N0") VNĐ
                     </div>
 
+                    <div class="catalog-product-stock">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        @if (item.StockQuantity > 0)
+                        {
+                            <span>Số lượng tồn: <strong>@item.StockQuantity</strong></span>
+                        }
+                        else
+                        {
+                            <span class="catalog-stock-out">Hết hàng</span>
+                        }
+                    </div>
+
                     <a class="catalog-product-detail"
                        href="@Url.Action("Details", "Home",
                            new { id = item.ProductID })">
                         Xem chi tiết
                     </a>
 
-                    @using (Html.BeginForm("Add","Cart",new { area = "" }, FormMethod.Post))
+                    @using (Html.BeginForm("Add", "Cart", new { area = "" }, FormMethod.Post))
                     {
                         @Html.AntiForgeryToken()
 
