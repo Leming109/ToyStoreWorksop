@@ -1,4 +1,13 @@
-﻿<!DOCTYPE html>
+﻿@using System.Collections.Generic
+@using System.Linq
+@using ToyStoreBE.Models.MyModel
+
+@{
+    var cartItems = Session["Cart"] as List<CartItem>;
+    var cartCount = cartItems == null ? 0 : cartItems.Sum(item => item.Quantity);
+}
+
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
@@ -119,6 +128,31 @@
                 color: #f44336;
                 font-size: 25px;
             }
+
+        /* SỐ LƯỢNG SẢN PHẨM TRÊN ICON GIỎ HÀNG */
+        .toy-cart-link {
+            position: relative;
+        }
+
+        .toy-cart-count {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border: 2px solid #fff;
+            border-radius: 999px;
+            background: #f44336;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
+            box-sizing: border-box;
+        }
 
         /* USER DROPDOWN */
         .toy-user-dropdown {
@@ -711,9 +745,18 @@
                 }
 
                 <!-- GIỎ HÀNG -->
-                <a href="@Url.Action("Index", "Cart", new { area = "" })"
-                   title="Giỏ hàng">
+                <a class="toy-cart-link"
+                   href="@Url.Action("Index", "Cart", new { area = "" })"
+                   title="Giỏ hàng (@cartCount sản phẩm)"
+                   aria-label="Giỏ hàng có @cartCount sản phẩm">
                     <i class="fa-solid fa-cart-shopping"></i>
+
+                    @if (cartCount > 0)
+                    {
+                        <span class="toy-cart-count">
+                            @(cartCount > 99 ? "99+" : cartCount.ToString())
+                        </span>
+                    }
                 </a>
 
             </div>
